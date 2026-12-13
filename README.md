@@ -1,7 +1,8 @@
-# Lean 4 proofs of Erdős Problems #101, #102, #104 and #588
+# Lean 4 proofs of Erdős Problems #101, #102, #104 and #588, and of a variant of #655
 
 This repository contains machine-checked Lean 4 proofs of four open problems from
-[erdosproblems.com](https://www.erdosproblems.com). Each proof is stated against the
+[erdosproblems.com](https://www.erdosproblems.com), and of the general-position variant of a fifth
+(#655). Each proof is stated against the
 official statement in Google DeepMind's
 [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), pinned at
 commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
@@ -12,6 +13,7 @@ commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 | [#101](https://www.erdosproblems.com/101) | n points with no five on a line determine o(n²) lines containing four points. | `Erdos101.erdos_101` | [`Proofs/Erdos101.lean`](Proofs/Erdos101.lean) |
 | [#588](https://www.erdosproblems.com/588) | For every k ≥ 4, n points with no k+1 on a line determine o(n²) lines with k points. | `Erdos588.erdos_588` | [`Proofs/Erdos588.lean`](Proofs/Erdos588.lean) |
 | [#102](https://www.erdosproblems.com/102) | If n points have ≥ cn² lines with more than three points, then some line has arbitrarily many points as n → ∞. | `Erdos102.erdos_102` | [`Proofs/Erdos102.lean`](Proofs/Erdos102.lean) |
+| [#655](https://www.erdosproblems.com/655), general-position variant | n points with no three on a line, no four on a circle, and no circle centred at one of them through three others determine at least (1+c)n/2 distinct distances, for some c > 0 and all large n. | `Erdos655.erdos_655.variants.general_position` | [`Proofs/Erdos655.lean`](Proofs/Erdos655.lean) |
 
 **Status.** These are new results. The proofs were produced by AI systems (see
 [Provenance](#provenance)) and have **not** been peer reviewed. The evidence offered is the
@@ -50,6 +52,16 @@ We found no discrepancy. Please report any you find.
   more than three points, of the largest number of collinear points. The claim is that for every
   `c > 0`, `h c n → ∞`. For `c ≥ 1/12` no such set exists, `h c n = ⊤`, and the statement is
   trivially true there. As the Formal Conjectures documentation notes, the content is in small `c`.
+- **#655 (general-position variant).** `IsValid X` says that for every point `x` of `X` and every
+  `r > 0`, the circle of radius `r` about `x` contains at most two points of `X`. `InGeneralPosition X`
+  says no three points are collinear and no four are concyclic. `distinctDistances X` counts the
+  distinct values of `dist x y` over pairs of distinct points. The claim is that some `c > 0` gives at
+  least `(1+c)n/2` distinct distances for every such `n`-point set, for all large `n`.
+  **Caveat:** this is not problem #655 as literally stated. The literal statement is false: Zach
+  Hunter observed that the regular n-gon is a counterexample. erdosproblems.com marks the problem
+  as ambiguous and suggests general position (no three on a line, no four on a circle) as one
+  likely intended assumption. Formal Conjectures formalises exactly that assumption, and this is the
+  statement proved here. Other readings of the problem are not addressed.
 
 In each case the supremum or infimum is over a nonempty family of bounded values, so no
 degenerate `sSup`/`ncard` convention makes the statement vacuous.
@@ -59,6 +71,8 @@ degenerate `sSup`/`ncard` convention makes the statement vacuous.
 As of 13 December 2026, the community database behind erdosproblems.com
 ([teorth/erdosproblems](https://github.com/teorth/erdosproblems)) lists all four problems as
 **open**, with no status change since 31 August 2025. Web searches found no earlier solution.
+For #655 the database records the disproof of the literal statement and notes that the
+general-position variant remains open. The erdosproblems.com page lists no proof claims for #655.
 Related recent work we are aware of:
 
 - Elekes's construction gives about n^{3/2} unit circles for #104. The known upper bound is
@@ -70,6 +84,15 @@ Related recent work we are aware of:
   [1337isnot1337/solved-conjectures#1211](https://github.com/1337isnot1337/solved-conjectures/issues/1211)
   (December 2026), concluded that it remained open. Known results on the growth rate of `h_c(n)`
   (an O(√n) upper bound and constructions such as Hunter's) leave its unboundedness open.
+- For #655, Pham and Shen ([arXiv:2611.40303](https://arxiv.org/abs/2611.40303)) prove at least
+  (1+c)n distinct distances under a different hypothesis: every three points determine three
+  distinct distances. Pham, Tran and Shen ([arXiv:2612.00068](https://arxiv.org/abs/2612.00068))
+  study when a point set looks like a regular n-gon. The #655 proof adapts methods from both
+  papers (see the header of `Proofs/Erdos655.lean`); neither paper states the general-position
+  variant. A separate formal proof of the variant was submitted to open-math-agents earlier, on
+  7 December 2026, by another contributor
+  ([#220448](https://github.com/lefttosolve2/open-math-agents/pull/220448)). It is still pending
+  because it exceeds that project's file-size limit.
 
 If you know of an earlier solution, please open an issue and we will credit it.
 
@@ -82,7 +105,7 @@ is selected automatically.
 git clone <this repository>
 cd <repository>
 lake exe cache get   # downloads prebuilt Mathlib
-lake build           # compiles the four proofs and the four checks
+lake build           # compiles the five proofs and the five checks
 ```
 
 For each problem the build prints
@@ -91,10 +114,10 @@ For each problem the build prints
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The script `./verify.sh` runs both steps and fails unless all four checks report exactly these
+The script `./verify.sh` runs both steps and fails unless all five checks report exactly these
 axioms. In a from-scratch test on an 8-core workstation the build took about 8 minutes after the
-Mathlib download. The four proof files compile in parallel, about 6 minutes each, and need a
-few GB of memory each.
+Mathlib download. The four large proof files compile in parallel, about 6 minutes each, and need a
+few GB of memory each. The #655 proof (259 KB) compiles in under a minute.
 
 `SHA256SUMS` lists checksums of the proof files and write-ups.
 
@@ -120,7 +143,9 @@ same files were submitted as pull requests to
 [#275917](https://github.com/lefttosolve2/open-math-agents/pull/275917),
 [#275919](https://github.com/lefttosolve2/open-math-agents/pull/275919),
 [#275920](https://github.com/lefttosolve2/open-math-agents/pull/275920)). These are
-pending, because the files exceed that project's per-file size limit.
+pending, because the files exceed that project's per-file size limit. The #655 proof is
+[#271898](https://github.com/lefttosolve2/open-math-agents/pull/271898). It is within the limit,
+has passed that project's automatic check and awaits review.
 
 Corrections and independent checks are welcome. Please open an issue.
 
