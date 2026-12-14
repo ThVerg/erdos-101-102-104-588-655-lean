@@ -116,8 +116,9 @@ For each problem the build prints
 
 The script `./verify.sh` runs both steps and fails unless all five checks report exactly these
 axioms. In a from-scratch test on an 8-core workstation the build took about 8 minutes after the
-Mathlib download. The four large proof files compile in parallel, about 6 minutes each, and need a
-few GB of memory each. The #655 proof (259 KB) compiles in under a minute.
+Mathlib download. The proof files for #101, #102, #104 and #588 (509–524 KB each) compile in
+parallel, about 6–7 minutes each, and need about 3–4 GB of memory each. The #655 proof (259 KB)
+compiles in under a minute.
 
 `SHA256SUMS` lists checksums of the proof files and write-ups.
 
@@ -136,14 +137,17 @@ windows rather than with the limiting construction used in the write-up.
 
 The mathematics and the Lean code were produced by AI research agents: OpenAI Codex-based
 agents and Anthropic's Claude, working under the direction of the repository owner. Claude
-agents independently refereed the #104 argument and rebuilt every proof from source. The
-same files were submitted as pull requests to
-[open-math-agents](https://github.com/lefttosolve2/open-math-agents)
+agents independently refereed the #104 argument and rebuilt every proof from source.
+
+The four proof files for #101, #102, #104 and #588 are exactly the files merged into
+[open-math-agents](https://github.com/lefttosolve2/open-math-agents) on 13–14 December 2026,
+after passing that project's automatic checks
 ([#269990](https://github.com/lefttosolve2/open-math-agents/pull/269990),
 [#275917](https://github.com/lefttosolve2/open-math-agents/pull/275917),
 [#275919](https://github.com/lefttosolve2/open-math-agents/pull/275919),
-[#275920](https://github.com/lefttosolve2/open-math-agents/pull/275920)). These are
-pending, because the files exceed that project's per-file size limit. The #655 proof is
+[#275920](https://github.com/lefttosolve2/open-math-agents/pull/275920)). They are shortened
+versions (509–524 KB each) of the files first published here (1.3–1.5 MB each), which are kept in
+this repository's history. Both versions prove the same formal statements. The #655 proof is
 [#271898](https://github.com/lefttosolve2/open-math-agents/pull/271898). It is within the limit,
 has passed that project's automatic check and awaits review.
 
