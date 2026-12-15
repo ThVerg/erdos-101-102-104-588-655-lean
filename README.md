@@ -1,7 +1,7 @@
-# Lean 4 proofs of Erdős Problems #101, #102, #104 and #588, and of a variant of #655
+# Lean 4 proofs of Erdős Problems #98, #101, #102, #104 and #588, and of a variant of #655
 
-This repository contains machine-checked Lean 4 proofs of four open problems from
-[erdosproblems.com](https://www.erdosproblems.com), and of the general-position variant of a fifth
+This repository contains machine-checked Lean 4 proofs of five open problems from
+[erdosproblems.com](https://www.erdosproblems.com), and of the general-position variant of a sixth
 (#655). Each proof is stated against the
 official statement in Google DeepMind's
 [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures), pinned at
@@ -9,6 +9,7 @@ commit `9097e2f90e66d2f6244209cb1c07f7120d17ec53`.
 
 | Problem | Statement (informal) | Formal statement | Proof |
 |---|---|---|---|
+| [#98](https://www.erdosproblems.com/98) | n points in the plane with no three on a line and no four on a circle determine h(n) distinct distances, where h(n)/n → ∞. | `Erdos98.erdos_98` | [`Proofs/Erdos98.lean`](Proofs/Erdos98.lean) |
 | [#104](https://www.erdosproblems.com/104) | n points in the plane determine o(n²) unit circles through at least three of them. | `Erdos104.erdos_104` | [`Proofs/Erdos104.lean`](Proofs/Erdos104.lean) |
 | [#101](https://www.erdosproblems.com/101) | n points with no five on a line determine o(n²) lines containing four points. | `Erdos101.erdos_101` | [`Proofs/Erdos101.lean`](Proofs/Erdos101.lean) |
 | [#588](https://www.erdosproblems.com/588) | For every k ≥ 4, n points with no k+1 on a line determine o(n²) lines with k points. | `Erdos588.erdos_588` | [`Proofs/Erdos588.lean`](Proofs/Erdos588.lean) |
@@ -40,6 +41,11 @@ A Lean check establishes only the formal statement it is given, so we compared e
 Conjectures statement (commit `9097e2f`) with the problem as stated on erdosproblems.com.
 We found no discrepancy. Please report any you find.
 
+- **#98.** `h n` is the infimum of `distinctDistances P` over `n`-point sets `P` in the plane with
+  `InGeneralPosition P`: no three points collinear and no four concyclic. `distinctDistances P`
+  counts the distinct values of `dist x y` over pairs of distinct points. The claim is that
+  `h n / n → ∞`. If no `n`-point set in general position existed, `h n` would be `sInf ∅ = 0` and
+  the claim would be false, so the proof also establishes that such sets exist for every `n`.
 - **#104.** `unitCircleCount P` is the number of spheres in ℝ² of radius 1 containing at least
   three points of `P`. This set is finite, since three points lie on at most one circle, so
   `ncard` is the true count. `maxUnitCircleCount n` is the supremum over all `n`-point sets, and
@@ -69,8 +75,9 @@ degenerate `sSup`/`ncard` convention makes the statement vacuous.
 ## Were these problems already solved?
 
 As of 13 December 2026, the community database behind erdosproblems.com
-([teorth/erdosproblems](https://github.com/teorth/erdosproblems)) lists all four problems as
-**open**, with no status change since 31 August 2025. Web searches found no earlier solution.
+([teorth/erdosproblems](https://github.com/teorth/erdosproblems)) lists #101, #102, #104 and #588 as
+**open**, with no status change since 31 August 2025. As of 15 December 2026 it lists #98 as open
+as well, also unchanged since 31 August 2025. Web searches found no earlier solution.
 For #655 the database records the disproof of the literal statement and notes that the
 general-position variant remains open. The erdosproblems.com page lists no proof claims for #655.
 Related recent work we are aware of:
@@ -105,7 +112,7 @@ is selected automatically.
 git clone <this repository>
 cd <repository>
 lake exe cache get   # downloads prebuilt Mathlib
-lake build           # compiles the five proofs and the five checks
+lake build           # compiles the six proofs and the six checks
 ```
 
 For each problem the build prints
@@ -114,11 +121,11 @@ For each problem the build prints
 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The script `./verify.sh` runs both steps and fails unless all five checks report exactly these
+The script `./verify.sh` runs both steps and fails unless all six checks report exactly these
 axioms. In a from-scratch test on an 8-core workstation the build took about 8 minutes after the
 Mathlib download. The proof files for #101, #102, #104 and #588 (509–524 KB each) compile in
-parallel, about 6–7 minutes each, and need about 3–4 GB of memory each. The #655 proof (259 KB)
-compiles in under a minute.
+parallel, about 6–7 minutes each, and need about 3–4 GB of memory each. The #98 proof (1.16 MB)
+compiles in about 3 minutes. The #655 proof (259 KB) compiles in under a minute.
 
 `SHA256SUMS` lists checksums of the proof files and write-ups.
 
@@ -130,7 +137,7 @@ compiles in under a minute.
   the common theorem behind #101, #102 and #588. For every fixed K, n points with at most K
   on a line determine o(n²) lines containing four or more points.
 
-The Lean proofs do not depend on these documents. The formal proof of #104 works with finite
+There is no write-up for #98 yet. The Lean proofs do not depend on these documents. The formal proof of #104 works with finite
 windows rather than with the limiting construction used in the write-up.
 
 ## Provenance
@@ -150,6 +157,11 @@ versions (509–524 KB each) of the files first published here (1.3–1.5 MB eac
 this repository's history. Both versions prove the same formal statements. The #655 proof is
 [#271898](https://github.com/lefttosolve2/open-math-agents/pull/271898). It is within the limit,
 has passed that project's automatic check and awaits review.
+
+The #98 proof was submitted to open-math-agents on 15 December 2026
+([#300299](https://github.com/lefttosolve2/open-math-agents/pull/300299)). The file here is identical
+to that submission. It exceeds that project's 512 KiB per-file limit, and a shortened version is
+being prepared.
 
 Corrections and independent checks are welcome. Please open an issue.
 
